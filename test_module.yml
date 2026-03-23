@@ -1,0 +1,22 @@
+---
+- name: Test my_own_module
+  hosts: localhost
+  gather_facts: no
+  tasks:
+    - name: Create file with my module
+      my_own_module:
+        path: "/tmp/test_from_module.txt"
+        content: "This is a test file\nCreated by my_own_module"
+      register: result
+
+    - name: Show result
+      debug:
+        var: result
+
+    - name: Verify file content
+      command: cat /tmp/test_from_module.txt
+      register: file_content
+      
+    - name: Display file content
+      debug:
+        var: file_content.stdout_lines
